@@ -2,31 +2,37 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import MiniPlayer from '@/components/MiniPlayer'
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || 'Synchra'
+const appName = 'Synchra'
+const fullTitle = 'Synchra — Tune Probability with Precision Audio | CK42X'
+const description = 'A production-ready binaural beats web application with build-time audio ingestion, Web Audio API processing, LUFS normalization, and offline PWA support.'
 
 export const metadata: Metadata = {
   title: {
-    default: appName,
+    default: fullTitle,
     template: `%s | ${appName}`,
   },
-  description: 'Tune probability with precision audio - binaural beats for focus, relaxation, and consciousness exploration.',
-  keywords: ['binaural beats', 'meditation', 'focus', 'sleep', 'audio'],
-  authors: [{ name: appName }],
-  creator: appName,
-  metadataBase: new URL(process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3100'),
+  description,
+  keywords: ['binaural beats', 'meditation', 'focus', 'sleep', 'audio', 'pwa'],
+  authors: [{ name: 'CK42X', url: 'https://www.ck42x.com' }],
+  creator: 'CK42X',
+  publisher: 'CK42X',
+  metadataBase: new URL('https://synchra-peach.vercel.app'),
+  alternates: {
+    canonical: 'https://synchra-peach.vercel.app',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: './',
+    url: 'https://synchra-peach.vercel.app',
     siteName: appName,
-    title: appName,
-    description: 'Tune probability with precision audio - binaural beats for focus, relaxation, and consciousness exploration.',
+    title: fullTitle,
+    description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: appName,
-    description: 'Tune probability with precision audio - binaural beats for focus, relaxation, and consciousness exploration.',
-    creator: `@${appName}`,
+    title: fullTitle,
+    description,
+    creator: '@ck42x',
   },
   manifest: '/manifest.webmanifest',
   appleWebApp: {
@@ -56,6 +62,22 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 }
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Synchra',
+  url: 'https://synchra-peach.vercel.app',
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'All',
+  browser: 'Requires HTML5 Web Audio API and ServiceWorker support',
+  publisher: {
+    '@type': 'Organization',
+    name: 'CK42X',
+    url: 'https://www.ck42x.com',
+  },
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -63,6 +85,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="min-h-screen bg-background font-sans antialiased">
         <div className="relative flex min-h-screen flex-col">
           <div className="flex-1">{children}</div>

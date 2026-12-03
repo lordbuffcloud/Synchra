@@ -627,6 +627,10 @@ export default function HomePage() {
           }}
           initialFilters={{ query: searchQuery }}
         />
+
+        <footer className="mt-20 border-t border-border/50 py-8 text-center text-sm text-muted-foreground">
+          <p>© {new Date().getFullYear()} Synchra. <a href="https://www.ck42x.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline ml-1 font-medium">More CK42X tools</a></p>
+        </footer>
       </main>
     </div>
   )

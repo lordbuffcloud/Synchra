@@ -6,7 +6,7 @@ test.describe('Synchra Smoke Tests', () => {
     
     // Check page loads and shows main content
     await expect(page).toHaveTitle(/Synchra/);
-    await expect(page.locator('h2')).toContainText('Tune Probability');
+    await expect(page.locator('h2')).toContainText('Tune Your Mind');
     
     // Check navigation elements
     await expect(page.locator('nav')).toBeVisible();

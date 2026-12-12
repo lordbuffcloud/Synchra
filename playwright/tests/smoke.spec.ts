@@ -10,7 +10,7 @@ test.describe('Synchra Smoke Tests', () => {
     
     // Check navigation elements
     await expect(page.locator('nav')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Library' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Library' }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'About' })).toBeVisible();
   });
 
@@ -57,13 +57,13 @@ test.describe('Synchra Smoke Tests', () => {
   });
 
   test('should show filter buttons', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/library');
     
     // Check filter buttons exist
-    await expect(page.getByRole('button', { name: 'All' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Focus' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Deep Sleep' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Calm' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'All', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Focus', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Deep Sleep', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Calm', exact: true })).toBeVisible();
   });
 
   test('should handle player page routing', async ({ page }) => {

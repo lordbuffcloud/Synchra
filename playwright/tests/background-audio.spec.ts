@@ -48,6 +48,15 @@ test('library uses native playback, then supports switching to effects and back'
   await page.route(/\/tracks\/.*\.(webm|m4a)/, route => route.fulfill({
     status: 200, contentType: 'audio/wav', body: Buffer.from(audio), headers: { 'Access-Control-Allow-Origin': '*' },
   }))
+  await page.route('**/tracks/tracks.json', route => route.fulfill({
+    status: 200, contentType: 'application/json', body: JSON.stringify({
+      lastUpdated: '2026-01-01T00:00:00.000Z', totalTracks: 1,
+      tracks: [{
+        id: 'nv01-rv-primer-12to7p83', title: 'RV Primer', filenameWebm: 'nv01-rv-primer.webm', filenameAac: 'nv01-rv-primer.m4a',
+        durationSec: seconds, targetState: 'Remote Viewing', baseFreqHz: 400, beatHz: 10, tags: [],
+      }],
+    }),
+  }))
   await page.goto('/player/nv01-rv-primer-12to7p83')
   await page.getByRole('button', { name: 'Play track', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Pause track', exact: true })).toBeVisible()
